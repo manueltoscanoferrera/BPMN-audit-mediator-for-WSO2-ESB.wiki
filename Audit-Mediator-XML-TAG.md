@@ -13,8 +13,20 @@
 
 # Audit Mediator Tag Definition for Sequence/Proxy
 
+
+## Root TAG: audit
+
 ```
 <audit [version="1.0" ]>
+ (command+)
+</audit>
+```
+## Commands are:
+ businessProcess | task | subProcess | sendTask | receiveTask | serialize
+
+## businessProcess tag
+
+```
 	<businessProcess [id="string|{expression}" ]  [closeWithStatus="string|{expression}" 
 	   [cascadeClose="true|false(default)"] [captureMsg="true|false(default)"]]>*
 		<name value="string|{expression}" />*
