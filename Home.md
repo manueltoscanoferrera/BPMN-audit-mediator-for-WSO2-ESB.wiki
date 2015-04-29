@@ -7,6 +7,7 @@ Provide a xml/json that collects business process execution.
 * Audit and system logs.
 * Common data model to facilitate the implementation of EIPs as Dead Letter Pattern channel, invalid message channel.
 * Process coordination, etc.
+
 # Works performed
 
 * Definition of XML, using as a basis BPMN. See businessProcessAudit.xsd for a description of xml
