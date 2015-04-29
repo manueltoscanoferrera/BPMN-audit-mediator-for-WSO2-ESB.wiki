@@ -306,8 +306,7 @@ captureMsg, if true the current context msg is store in msgRequest or msgRespons
 ```
 
 ## XML Result example
-```	
-	<?xml version="1.0" encoding="UTF-8"?>
+```	<?xml version="1.0" encoding="UTF-8"?>
 <int:businessProcessAudit version="0"
 	xmlns:int="urn:org:codigolibre:businessprocessaudit:type:v1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
 	xsi:schemaLocation="urn:org:codigolibre:businessprocessaudit:type:v1.0.0 ../src/main/resources/businessProcessAudit.xsd ">
