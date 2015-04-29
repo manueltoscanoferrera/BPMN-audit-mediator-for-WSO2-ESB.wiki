@@ -1,10 +1,17 @@
-# Control Variables
+# Mediator Control Variables
 
-AUDIT_MEDIATOR_DISABLED -> valor a true desactiva el funcionamiento completo del mediador.
-AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE -> valor a true desactiva el auto rellenado de los campos dentro de los tags webService y jmsService
+* Disable the component within the proxy / sequences by property.
+```
+<property name="AUDIT_MEDIATOR_DISABLED" value="true"/>
+```
+
+* Disable the automatic capture of fields within the tags  jmsService and webService within the proxy / sequences by property
+```
+ <property name="AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE" value="true"/>
+```
 
 
-# Audit Mediator Tag Definition for Sequencue/Proxy
+# Audit Mediator Tag Definition for Sequence/Proxy
 
 ```
 <audit [version="1.0" ]>
@@ -90,13 +97,9 @@ AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE -> valor a true desactiva el auto r
 		[<webService> | <jmsService>]
 	</sendTask>
 
-	
-	<!-- comando para generar el XML de auditoría y guardarlo en el destino deseado --> 
-	<serialize target="variable name" store="store name" media-type="xml (default) | json"/>* <!-- la variable es INTERSAE_AUDIT -->
+	<serialize target="variable name" store="store name" media-type="xml (default) | json"/>* 
 	
 	</audit>
-	
-	
 	
 	<webService> 
 		<endPoint value="string|{expression}" />*
@@ -186,9 +189,9 @@ AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE -> valor a true desactiva el auto r
 	</audit>
 ```
 ## Example 3 .- orquestation:
- 1.- validate the msg
- 2.- call external WS 1
- 3.- call external WS 2
+1.   validate the msg
+1.   call external WS 1
+1.   call external WS 2
 ```
 	<!--  In sequence -->
 	<audit>
