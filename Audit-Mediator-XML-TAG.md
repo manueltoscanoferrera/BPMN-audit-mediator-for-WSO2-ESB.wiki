@@ -2,12 +2,12 @@
 
 AUDIT_MEDIATOR_DISABLED -> valor a true desactiva el funcionamiento completo del mediador.
 AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE -> valor a true desactiva el auto rellenado de los campos dentro de los tags webService y jmsService
--->
-´´´´
+
+
 # Audit Mediator Tag Definition for Sequencue/Proxy
 
+```
 <audit [version="1.0" ]>
-
 	<businessProcess [id="string|{expression}" ]  [closeWithStatus="string|{expression}" 
 	   [cascadeClose="true|false(default)"] [captureMsg="true|false(default)"]]>*
 		<name value="string|{expression}" />*
@@ -131,12 +131,12 @@ AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE -> valor a true desactiva el auto r
 	</jmsService>
 	
 	
-	´´´´
+```
 
 # Examples
 
 ## Example 1, simple audit
-
+```
  <!--  In sequence -->
  	<audit>
 		<businessProcess id="5423">
@@ -155,8 +155,9 @@ AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE -> valor a true desactiva el auto r
 		<businessProcess  closeWithStatus="ERROR"/>
 	</audit>
 
-
+```
 ## Example 2, Auditing the WS operation
+```
  <!--  In sequence -->
 	<audit>
 		<businessProcess id="5423">
@@ -183,12 +184,12 @@ AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE -> valor a true desactiva el auto r
  	<audit>
 		<businessProcess  closeWithStatus="ERROR" cascadeClose="true" captureMsg="true"/>
 	</audit>
-
+```
 ## Example 3 .- orquestation:
  1.- validate the msg
  2.- call external WS 1
  3.- call external WS 2
-
+```
 	<!--  In sequence -->
 	<audit>
 		<businessProcess id="5423">
@@ -263,10 +264,10 @@ AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE -> valor a true desactiva el auto r
 		<serialize store="errorMSGqueue"/>
 	</audit>
 	
-
+```
 
 ## XML Result example
-	
+```	
 	<?xml version="1.0" encoding="UTF-8"?>
 <int:businessProcessAudit version="0"
 	xmlns:int="urn:org:codigolibre:businessprocessaudit:type:v1.0.0" xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
@@ -364,3 +365,4 @@ AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE -> valor a true desactiva el auto r
 		</int:sendTaskAudit>
 	</int:activities>
 </int:businessProcessAudit>
+```
