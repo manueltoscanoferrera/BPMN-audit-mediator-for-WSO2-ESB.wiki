@@ -1,6 +1,5 @@
 ```
 
-
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:org:codigolibre:businessprocessaudit:type:v1.0.0"
 	xmlns:int="urn:org:codigolibre:businessprocessaudit:type:v1.0.0" elementFormDefault="qualified"
 	attributeFormDefault="unqualified" xmlns:xjc="http://java.sun.com/xml/ns/jaxb/xjc"
