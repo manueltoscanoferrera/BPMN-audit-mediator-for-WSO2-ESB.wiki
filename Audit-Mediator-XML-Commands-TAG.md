@@ -1,7 +1,7 @@
 
 IN EDITION
 
-
+![](https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/commandstree.png)
 
 # Mediator Control Variables
 
