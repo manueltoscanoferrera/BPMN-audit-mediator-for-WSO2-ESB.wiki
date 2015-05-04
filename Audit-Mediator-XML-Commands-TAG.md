@@ -81,7 +81,7 @@ Example:
       </outSequence>
 
 ```
-## Atributos comunes a todos los commandos
+#### common attributes
 Todos los comandos comparten una serie de atributos comunues y funcionamiento básico.
 
 ```
@@ -97,6 +97,7 @@ Todos los comandos comparten una serie de atributos comunues y funcionamiento b�
 * **closeWithStatus** Transits to the specified state, establishing and ending date parameter and error parameters (if the specified state is the error state). 
 * **cascadeClose**  Used in conjunction with the attribute "closeWithStatus" indicates that the action given in the "closeWithStatus" attribute is performed also on the last open activity. useful in BusinessProcess and  Subprocess commands.
 
+#### common parameters
 
 ```
 <XXX>
@@ -134,6 +135,7 @@ Example;
 ```
 
 ## Activities tags
+
 Todos los tags del tipo actividad comparten una serie de parámetros comunes y funcionamiento básico.
 input params 
 
