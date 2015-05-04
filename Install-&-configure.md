@@ -19,9 +19,9 @@ log4j.logger.org.codigolibre.auditbpmn.wso2mediator=INFO, CARBON_CONSOLE, CARBON
 ```
 
 ### Disable the component within the proxy / sequences by property.
-´´´
+```
 <property name="AUDIT_MEDIATOR_DISABLED" value="true"/>
-´´´
+```
 
 ###  Disable the automatic capture of fields within the tags  jmsService and webService within the proxy / sequences by property
 ```
