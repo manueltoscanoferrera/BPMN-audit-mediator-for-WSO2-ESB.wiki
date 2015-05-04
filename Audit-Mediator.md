@@ -1,11 +1,14 @@
-Audit Mediator is a component designed to facilitate the generation of XML Bussiness Process Audit within wso2 ESB product.
+Audit Mediator is a component designed to facilitate the generation of XML/JSON Bussiness Process Audit within wso2 ESB product.
 
 The following figure shows the general operation.
 <div align="center">
 <img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/auditmediator_resumen.png" width="80%" height="80%" />
 </div>
 
-AuditMediator works through "command" defined within the Sequences / ESB proxies. Each "command" concrete: taskAudit, sendTaskAudit, etc., are responsible for editing its XML tag similar, within the "XML Business Process Audit" final. It may be a common practice that several commands act on a single XML tag, for example; You can define a TaskAudit command to set the creation of a Task, and other TaskAudit to mark the end of it.
+AuditMediator works through "command" defined within the Sequences / ESB proxies.
 
-To increase performance, Audit Mediator works internally with a representation of the Audit BusinessProcess JAXB XML, rather than directly on XML or JSON. Subsequently, by serialize type commands, it performs the conversion of such JAXB XML or JSON structure, saving the result in a variable or in a store.
+![](https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/commandstree.png)
 
+Each "command" concrete: taskAudit, sendTaskAudit, etc., are responsible for editing its XML tag similar, within the "XML Business Process Audit" final. It may be a common practice that several commands act on a single XML tag, for example; You can define a TaskAudit command to set the creation of a Task, and other TaskAudit to mark the end of it.
+
+To increase performance, Audit Mediator works internally with a representation of the Audit Business Process in JAXB, rather than directly on XML or JSON. Subsequently, by serialize type commands, it performs the conversion of such JAXB to XML or JSON structure, saving the result in a variable or in a store.
