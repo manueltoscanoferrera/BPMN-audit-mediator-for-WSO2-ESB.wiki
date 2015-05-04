@@ -16,7 +16,10 @@ IN EDITION
 ```
 
 # Audit States
-![](https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/statesActivity.png)
+<div align="center">
+<img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/statesActivity.png" width="80%" height="80%" />
+</div>
+
 * Unespecified. The activity is running
 * OK. the activity has been completed without errors, End date is automatically established
 * ERROR. The activity has been completed with errors, end date and error detail are automatically established
