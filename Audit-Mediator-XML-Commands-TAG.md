@@ -14,11 +14,13 @@ IN EDITION
 ```
  <property name="AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE" value="true"/>
 ```
+
+# Audit States
+
 <div align="center">
 <img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/states.png" width="80%" height="80%" />
 </div>
 
-# Audit States
 * Unespecified. The activity is running
 * OK. the activity has been completed without errors
 * ERROR. The activity has been completed with errors
