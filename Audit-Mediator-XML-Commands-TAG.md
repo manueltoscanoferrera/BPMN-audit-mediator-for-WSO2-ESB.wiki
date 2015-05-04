@@ -43,7 +43,7 @@ All commands must be defined within an Audit tag
  (command+)
 </audit>
 ```
-* Commands defined so far are: *
+* Commands defined so far are: 
 
  businessProcess | task | subProcess | sendTask | receiveTask | serializeç
 
