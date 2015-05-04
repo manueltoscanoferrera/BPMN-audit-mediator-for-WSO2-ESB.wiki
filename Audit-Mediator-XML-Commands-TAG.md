@@ -35,8 +35,11 @@ All commands must be defined within an Audit tag
  (command+)
 </audit>
 ```
-## Commands are:
- businessProcess | task | subProcess | sendTask | receiveTask | serialize
+* Commands defined so far are: *
+
+ businessProcess | task | subProcess | sendTask | receiveTask | serializeç
+
+ReceiveTask and SendTask can specify webservice or jms communications
 
 ## businessProcess tag
 
