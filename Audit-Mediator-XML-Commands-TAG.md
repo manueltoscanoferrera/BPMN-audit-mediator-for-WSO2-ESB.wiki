@@ -29,6 +29,7 @@ IN EDITION
 
 ## Root TAG: audit
 
+All commands must be defined within an Audit tag
 ```
 <audit [version="1.0" ]>
  (command+)
