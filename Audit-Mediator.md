@@ -4,7 +4,7 @@ The following figure shows the general operation.
 
 <div align="center">
 
-<img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/auditmediator_resumen.png" width="60%" height="60%" />
+<img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/auditmediator_resumen.png" width="80%" height="80%" />
 </div>
 
 AuditMediator works through "command" defined within the Sequences / ESB proxies. Each "command" concrete: taskAudit, sendTaskAudit, etc., are responsible for editing its XML tag similar, within the "XML Business Process Audit" final. It may be a common practice that several commands act on a single XML tag, for example; You can define a TaskAudit command to set the creation of a Task, and other TaskAudit to mark the end of it.
