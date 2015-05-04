@@ -7,11 +7,7 @@ maven clean package
 ```
 Copy target/audit-mediator-1.0.jar to $ESB_HOME/repository/components/dropins
 ```
-
-## Configuration
-
-
-### Logger 
+### Logger Configuration
 
 Edit $ESB_HOME/repository/conf/log4j.properties and include:
 ```
