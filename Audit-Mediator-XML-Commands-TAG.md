@@ -47,7 +47,41 @@ All commands must be defined within an Audit tag
 
  businessProcess | task | subProcess | sendTask | receiveTask | serializeç
 
-ReceiveTask and SendTask can specify webservice or jms communications
+ ReceiveTask and SendTask can specify webservice or jms communications
+
+Example:
+```
+      <inSequence>
+         <audit>
+            <businessProcess id="52">
+               <name value="Consulta Demanda Por ID Abreviada"/>
+               <description value="Consulta Demanda Por ID Abreviada"/>
+            </businessProcess>
+            <receiveTask id="ProxyPruebas" new="true">
+               <webService>
+                  <msgRequest capture="true"/>
+               </webService>
+            </receiveTask>
+             <sendTask id="callWSConsultaDemandaPorID" new="true">
+               <name value="Consulta Demanda Por ID"/>
+               <webService>
+                  <endPoint value="gov:/intersae/HermesEP.xml"/>
+                  <operation value="consultaDemandaPorID"/>
+                  <msgRequest capture="true"/>
+               </webService>
+            </sendTask>
+         </audit>
+      </inSequence>
+      <outSequence>
+         <audit>
+            <businessProcess closeWithStatus="OK" cascadeClose="true" captureMsg="true"/>
+            <serialize store="audit_store"/>
+         </audit>
+         <send/>
+      </outSequence>
+
+```
+
 
 ## businessProcess tag
 
