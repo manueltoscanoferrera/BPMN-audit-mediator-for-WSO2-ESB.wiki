@@ -5,7 +5,7 @@ IN EDITION
 
 # Mediator Control Variables
 
-You can control the overall operation of the componet "audit mediator" through two variables:
+You can control the overall operation of the component Audit Mediator through two variables:
 
 * **AUDIT_MEDIATOR_DISABLED** Disable the component within the proxy / sequences.
 Example:
