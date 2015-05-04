@@ -25,16 +25,16 @@ Example:
 
 
 # Audit States
+all commands except the "serialize" implement by default the following state diagram.
+
 <div align="center">
 <img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/statesActivity.png" width="70%" height="70%" />
 </div>
 
 * **Unespecified**. The activity is running
-* **OK**. the activity has been completed without errors, End date is automatically established
-* **ERROR**. The activity has been completed with errors, end date and error detail are automatically established
-* **XXX**. It allows you to define custom states for example: paused, waiting for user, etc. End date is automatically established
-
-# Audit Mediator Tag Definition for Sequence/Proxy
+* **OK**. the activity has been completed without errors. End date is automatically established
+* **ERROR**. The activity has been completed with errors. End date and error detail are automatically established
+* **XXX**. It allows you to define custom states for example: paused, waiting for user, etc. End date is automatically established.
 
 # Common attributes & parameters
 
@@ -111,7 +111,7 @@ All commands must be defined within an Audit tag
 
  businessProcess | task | subProcess | sendTask | receiveTask | serializeç
 
- ReceiveTask and SendTask can specify webservice or jms communications
+ ReceiveTask and SendTask can specify webservice or jms implementations
 
 Example:
 ```
