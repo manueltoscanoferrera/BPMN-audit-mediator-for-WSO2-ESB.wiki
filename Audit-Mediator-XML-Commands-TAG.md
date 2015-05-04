@@ -17,7 +17,7 @@ IN EDITION
 
 # Audit States
 <div align="center">
-<img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/statesActivity.png" width="80%" height="80%" />
+<img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/statesActivity.png" width="70%" height="70%" />
 </div>
 
 * Unespecified. The activity is running
