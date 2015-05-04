@@ -81,14 +81,24 @@ Example:
       </outSequence>
 
 ```
+## Atributos comunes a todos los commandos
+
+Todos los comandos comparten una serie de atributos comunues y funcionamiento básico.
+
+| Param Name        | Type           | default value | desciption  |
+| ------------- |:-------------:| :-------------:| -----:|
+| id     | string\|{expression} | | Identificar único|
+| name   | string\|{expression} | | Name |
+| description   | string\|{expression} | | description |
+
+## Activities tags
+Todos los tags del tipo actividad comparten una serie de parámetros comunes y funcionamiento básico.
+input params 
 
 
 ## businessProcess tag
 
-Solicita la creación o edición del tag "businessProcessAudit"
-
-Según la definición del XML de auditoría, sólo puede existir un tag "businessProcessAudit" dentro del XML final. El comando businessProcess es el responsable de gestionar el contenido de dicho tag.
-
+Responsable de la edición del tag raiz "businessProcessAudit"
 
 ```
 	<businessProcess [id="string|{expression}" ]  [closeWithStatus="string|{expression}" 
