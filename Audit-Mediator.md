@@ -1,14 +1,16 @@
 Audit Mediator is a component designed to facilitate the generation of XML/JSON Bussiness Process Audit within wso2 ESB product.
 
-The following figure shows the general operation.
-<div align="center">
-<img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/general.png" width="80%" height="80%" />
-</div>
-
 AuditMediator works through "command" defined within the Sequences / ESB proxies.
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/commandstree.png" width="80%" height="80%" />
+</div>
+
+
+The following figure shows the general operation of the component.
+
+<div align="center">
+<img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/general.png" width="80%" height="80%" />
 </div>
 
 Each "command" concrete: taskAudit, sendTaskAudit, etc., are responsible for editing its XML tag similar, within the "XML Business Process Audit" final. It may be a common practice that several commands act on a single XML tag, for example; You can define a TaskAudit command to set the creation of a Task, and other TaskAudit to mark the end of it.
