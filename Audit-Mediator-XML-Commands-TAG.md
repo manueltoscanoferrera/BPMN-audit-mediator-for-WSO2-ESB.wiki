@@ -5,15 +5,22 @@ IN EDITION
 
 # Mediator Control Variables
 
-* Disable the component within the proxy / sequences by property.
+You can control the overall operation of the componet "audit mediator" through two variables:
+
+* **AUDIT_MEDIATOR_DISABLED** Disable the component within the proxy / sequences.
+Example:
 ```
-<property name="AUDIT_MEDIATOR_DISABLED" value="true"/>
+<inSequence>
+   <property name="AUDIT_MEDIATOR_DISABLED" value="true"/
 ```
 
-* Disable the automatic capture of fields within the tags  jmsService and webService within the proxy / sequences by property
+* **AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE** Disable the automatic capture of fields within the tags  jmsService and webService within the proxy / sequences
+Example:
 ```
+<inSequence>
  <property name="AUDIT_MEDIATOR_DISABLED_JMS_WS_PARAM_CAPTURE" value="true"/>
 ```
+
 
 # Audit States
 <div align="center">
