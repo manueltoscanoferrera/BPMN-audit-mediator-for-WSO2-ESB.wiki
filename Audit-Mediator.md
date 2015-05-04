@@ -1,9 +1,7 @@
 Audit Mediator is a component designed to facilitate the generation of XML Bussiness Process Audit within wso2 ESB product.
 
 The following figure shows the general operation.
-
 <div align="center">
-
 <img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/auditmediator_resumen.png" width="80%" height="80%" />
 </div>
 
