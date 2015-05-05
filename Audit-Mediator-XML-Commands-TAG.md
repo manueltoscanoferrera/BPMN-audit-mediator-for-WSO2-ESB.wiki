@@ -180,6 +180,7 @@ captureMsg
 
 ## task tag
 In charge of editon of the TaskAudit tag.
+
 In BPMN a task is an unit of work that occurs in a business process. 
 
 ```
@@ -202,6 +203,7 @@ In BPMN a task is an unit of work that occurs in a business process.
 ```
 ## subProcess tag
 In charge of editon of  the subProcessAudit tag
+
 In BPMN a subProcess represent a collection of activities being represented collectively as a single activity
 ```
 <subProcess [id="string|{expression}"] new="true" [closeWithStatus="string|{expression}"]>*
@@ -223,8 +225,11 @@ In BPMN a subProcess represent a collection of activities being represented coll
 ```
 ## receiveTask tag
 In charge of editon of the receiveTaskAudit tag
+
 In BPMN, a receive task indicates that the process is relying on an incoming message from a third party. 
+
 Two implementations are currently supported: webServices and jms
+
 Note: we preferred to use receivetask/sendtask instead of servicetask
 ```	
 <receiveTask [id="string|{expression}"] new="true(default)|false" [closeWithStatus="string|{expression}" [captureMsg="true|false(default)"]]>*
@@ -248,8 +253,11 @@ Note: we preferred to use receivetask/sendtask instead of servicetask
 ```	
 ## sendTask tag
 In charge of editon of the sendTaskAudit tag
+
 In BPMN, a sendTask sends a message to another process or lane. 
+
 Two implementations are currently supported: webServices and jms
+
 Note: we preferred to use receivetask/sendtask instead of servicetask
 ```			
 <sendTask [id="string|{expression}"] new="true" [closeWithStatus="string|{expression}" [captureMsg="true|false(default)"]]>*
