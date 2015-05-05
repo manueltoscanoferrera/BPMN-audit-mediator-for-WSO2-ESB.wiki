@@ -95,16 +95,24 @@ All commands described below share a number of common attributes and parameters.
 
 Example;
 ```
-    <receiveTask captureMsg="true" closeWithStatus="OK" id="WSExampleCall1" new="true">
-        <name value="WSExample1"/>
-        <description value="Web Service Example"/>
-        <startTime value="2014-02-20T13:35:08.901+01:00"/>
+  <receiveTask captureMsg="true" closeWithStatus="ERROR" id="id" new="true">
+        <name value="name value"/>
+        <description value="description value"/>
+        <startTime value="2010-02-20T13:35:08.901+01:00"/>
         <endTime value="2015-02-20T13:35:08.901+01:00"/>
-        <status value="ERROR"/>
         <errorCode value="{$ctx:errorCode}"/>
         <errorMessage value="{//errorMSG}"/>
         <errorDetail value="{$axis2:errorDETAIL}"/>
+        <inputParams>
+            <param name="inputP1" value="valueinputP"/>
+            <param name="inputP2" value="{$xtc:valueinputP}"/>
+        </inputParams>
+        <outputParams>
+            <param name="outputP1" value="valueoutputP1"/>
+        </outputParams>
     </receiveTask>
+
+
 ```
 
 
