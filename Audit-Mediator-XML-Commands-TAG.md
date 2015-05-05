@@ -25,20 +25,20 @@ Example:
 
 
 # Audit States
-all commands except the "serialize" implement by default the following state diagram.
+All commands, except the "serialize", implement by default the following state diagram.
 
 <div align="center">
 <img src="https://raw.githubusercontent.com/manueltoscanoferrera/BPMN-audit-mediator-for-WSO2-ESB/master/AuditMediator/docs/statesActivity.png" width="70%" height="70%" />
 </div>
 
-* **Unespecified**. The activity is running
-* **OK**. the activity has been completed without errors. End date is automatically established
-* **ERROR**. The activity has been completed with errors. End date and error detail are automatically established
-* **XXX**. It allows you to define custom states for example: paused, waiting for user, etc. End date is automatically established.
+* **Unespecified**. Normally when the activity is running
+* **OK**. The activity has been completed without errors. End date is automatically established
+* **ERROR**. The activity has been completed with errors. End date and error details are automatically established
+* **XXX**. You can define custom states, for example: paused, waiting for user, etc. End date is automatically established.
 
 # Common attributes & parameters
 
-All commands described below share a number of common attributes and parameters whose operation is always the same, regardless of the command where are defined
+All commands described below share a number of common attributes and parameters.
 
 ## Common attributes
 
@@ -50,13 +50,15 @@ All commands described below share a number of common attributes and parameters 
      [captureMsg="true|false(default)"]]>
 
 ```
-* **id**  Unique identifier for Activity or Business Process. Generate a new tag or edit the previous?
+* **id**  Unique identifier for Activity or Business Process. 
 * **new** Specifies whether the command action involves creating a new tag or edit a previous one.
  * to locate the tag to edit:
    * If specified tag id, it is looking for a tag of the same type with the specified id. If it is not, a new tag is created.
-     * If no tag id specified, the last tag created the same type will be edited.  If it is not, a new tag is created.
-* **closeWithStatus** Transits to the specified state, establishing and ending date parameter and error parameters (if the specified state is the error state). 
-* **cascadeClose**  Used in conjunction with the attribute "closeWithStatus" indicates that the action given in the "closeWithStatus" attribute is performed also on the last open activity. useful in BusinessProcess and  Subprocess commands.
+     * If no tag id specified, the last tag created of the same type will be edited.  If it is not, a new tag is created.
+* **closeWithStatus** Transits to the specified state, establishing ending date parameter and error parameters (if the specified state is the error state). 
+* **cascadeClose**  Used in conjunction with the attribute "closeWithStatus" indicates that the action given in the "closeWithStatus" attribute is performed also on the last open activity. Useful in BusinessProcess and  Subprocess commands.
+* **captureMsg** The current message inside the context, is copied inside the msgRequest (if activity state == UNESPECIFIED) or msgResponse params (if activity state != UNESPECIFIED). If cascadeClose=true, the action is performed also on the last current activity ( Useful in BusinessProcess commands).
+
 
 
 
@@ -109,7 +111,7 @@ All commands must be defined within an Audit tag
 ```
 * Commands defined so far are: 
 
- businessProcess | task | subProcess | sendTask | receiveTask | serializeç
+ businessProcess | task | subProcess | sendTask | receiveTask | serialize
 
  ReceiveTask and SendTask can specify webservice or jms implementations
 
@@ -148,7 +150,7 @@ Example:
 
 ## businessProcess tag
 
-In charge of editing the root tags businessProcessAudit"
+In charge of editon of the root tags businessProcessAudit"
 
 ```
 <businessProcess [id="string|{expression}" ]  [closeWithStatus="string|{expression}" 
@@ -169,7 +171,7 @@ captureMsg
 
 
 ## task tag
-In charge of editing the tag TaskAudit
+In charge of editon of the tag TaskAudit
 ```
 <task [id="string|{expression}"] new="true" [closeWithStatus="string|{expression}"]>*
   <name value="string|{expression}" />*
@@ -189,7 +191,7 @@ In charge of editing the tag TaskAudit
 </task>
 ```
 ## subProcess tag
-In charge of editing the tag subProcessAudit
+In charge of editon of  the tag subProcessAudit
 ```
 <subProcess [id="string|{expression}"] new="true" [closeWithStatus="string|{expression}"]>*
   <name value="string|{expression}" />*
@@ -209,7 +211,7 @@ In charge of editing the tag subProcessAudit
 </subProcess>
 ```
 ## receiveTask tag
-In charge of editing the tag receiveTaskAudit
+In charge of editon of the tag receiveTaskAudit
 ```	
 <receiveTask [id="string|{expression}"] new="true(default)|false" [closeWithStatus="string|{expression}" [captureMsg="true|false(default)"]]>*
  <name value="string|{expression}" />*
@@ -230,7 +232,7 @@ In charge of editing the tag receiveTaskAudit
 </receiveTask>
 ```	
 ## receiveTask tag
-In charge of editing the tag receiveTaskAudit
+In charge of editon of the tag receiveTaskAudit
 ```			
 <sendTask [id="string|{expression}"] new="true" [closeWithStatus="string|{expression}" [captureMsg="true|false(default)"]]>*
  <name value="string|{expression}" />*
