@@ -322,7 +322,7 @@ The following tags allow collect the audit associated to such implementations.
 * **idMessage** Unique identifier for the request
 * **msgRequest** In SOAP WS soap include the envelope. In Rest WS include the Post params.
 * **msgResponse** return response.
-* **replyTO** Endpoint where to send the response.
+* **replyTO** Endpoint where the response was send o must be send
 * **ipClient** IP Client that makes the request
 * **hostClient** Hostname Client that makes the request
 * **idClient** if the service is secured, the user ID used in the service invocation
@@ -358,7 +358,7 @@ The following tags allow collect the audit associated to such implementations.
 * **idCorrelation** JMS Correlation ID used in the JMS request-response pattern
 * **msgRequest** In SOAP WS soap include the envelope. In Rest WS include the Post params.
 * **msgResponse** return response.
-* **replyTO** Endpoint where to send the response.
+* **replyTO** Endpoint where the response was send o must be send.
 * **ipClient** IP Client that makes the request
 * **hostClient** Hostname Client that makes the request
 * **idClient** if the service is secured, the user ID used in the service invocation
