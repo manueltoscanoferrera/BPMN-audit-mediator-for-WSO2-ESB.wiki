@@ -1,6 +1,6 @@
 # Examples
 
-## Example 1, simple audit
+## Example 1. Simple audit with carbon log output
 ```
  <!--  In sequence -->
  	<audit>
@@ -13,15 +13,24 @@
 <!--  Out sequence -->
  	<audit>
 		<businessProcess  closeWithStatus="OK"/>
+                <serialize target="auditLog" media-type="xml"/>
 	</audit>
+
+         <log level="custom">
+            <property name="audit" expression="$ctx:auditLog"/>
+         </log>
 	
 <!--  Fault Sequence -->	
  	<audit>
 		<businessProcess  closeWithStatus="ERROR"/>
+                <serialize target="auditLog" media-type="xml"/>
 	</audit>
+         <log level="custom">
+            <property name="audit" expression="$ctx:auditLog"/>
+         </log>
 
 ```
-## Example 2, Detailed audit of a simple proxy
+## Example 2, Detailed audit of a simple proxy with carbon log output
 ```
  <!--  In sequence -->
 	<audit>
@@ -43,12 +52,22 @@
 	<audit>
 		<businessProcess closeWithStatus="OK" cascadeClose="true" captureMsg="true">
 		</businessProcess>
+                <serialize target="auditLog" media-type="xml"/>
 	</audit>
+
+         <log level="custom">
+            <property name="audit" expression="$ctx:auditLog"/>
+         </log>
 
     <!--  Fault Sequence -->	
  	<audit>
 		<businessProcess  closeWithStatus="ERROR" cascadeClose="true" captureMsg="true"/>
+                <serialize target="auditLog" media-type="xml"/>
 	</audit>
+
+         <log level="custom">
+            <property name="audit" expression="$ctx:auditLog"/>
+         </log>
 ```
 ## Example 3 .- orquestation:
 1.   validate the msg
@@ -131,7 +150,7 @@
 	
 ```
 
-## Example 5: Detailed audit (JSON) of a simple proxy + Dead Letter Channel (XML) implemented with stores
+## Example 5: Detailed audit (JSON) of a simple proxy + Dead Letter Channel (XML). Output in stores
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <proxy xmlns="http://ws.apache.org/ns/synapse"
@@ -192,7 +211,7 @@
          
 ```                       
 
-## Example 6. Detailed audit (XML) of a simple proxy with BAM integration + Dead Letter Channel (XML) with Store
+## Example 6. Detailed audit (XML) of a simple proxy with BAM integration + Dead Letter Channel (XML) in store
 
 1 -> Serialize audit to a variable.
 2 -> include that variable in a BAM Streams Configuration
