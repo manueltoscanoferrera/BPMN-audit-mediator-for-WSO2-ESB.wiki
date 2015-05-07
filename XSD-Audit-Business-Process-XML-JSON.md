@@ -189,16 +189,14 @@ References:
 		</xs:complexContent>
 	</xs:complexType>
 	
-	
-	
 
-	<!-- Campos de variables para que las transacciones o processo puedan guardar datos propios -->
+
+<!-- Complex Type for input and output params -->
 	<xs:complexType name="ParamsType">
 		<xs:sequence>
 			<xs:element name="param" type="int:ParamType" maxOccurs="unbounded" minOccurs="0" />
 		</xs:sequence>
 	</xs:complexType>
-	<!-- <xs:element name="Variable" type="int:VariableType"/> - -->
 	<xs:complexType name="ParamType">
 		<xs:simpleContent>
 			<xs:extension base="xs:string">
