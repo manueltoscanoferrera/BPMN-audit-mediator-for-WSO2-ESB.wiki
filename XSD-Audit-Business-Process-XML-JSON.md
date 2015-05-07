@@ -7,7 +7,7 @@ We will not reinvent the wheel, we will use it for inspiration, only need to def
 
 For a task BMPN define a TaskAudit, for a sendTask define a sendTaskAudit, for a subProcess define a subProcessAudit, etc.
 
-It will be necessary to develop an XSD to define the XML and JSON  that will collect the business proces audit.
+It is therefore necessary to develop an XSD to define the XML and JSON  that will collect the business proces audit.
 
 
 References: 
