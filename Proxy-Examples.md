@@ -12,7 +12,7 @@
 <!--  Out sequence -->
 <audit>
   <businessProcess  closeWithStatus="OK"/>
-  <serialize **target="auditLog"** media-type="xml"/>
+  <serialize target="auditLog" media-type="xml"/>
 </audit>
 
 <log level="custom">
@@ -182,7 +182,7 @@
       <outSequence>
          <audit>
             <businessProcess closeWithStatus="OK" cascadeClose="true" captureMsg="true"/>
-          **  <serialize store="audit_store" media-type="json"/>**
+            <serialize store="audit_store" media-type="json"/>
          </audit>
          <send/>
       </outSequence>
@@ -193,7 +193,7 @@
          </makefault>
          <audit>
             <businessProcess closeWithStatus="ERROR" cascadeClose="true" captureMsg="true"/>
-            **<serialize store="dead_letter_channel" />**
+            <serialize store="dead_letter_channel" />
          </audit>
          <respond/>
       </faultSequence>
