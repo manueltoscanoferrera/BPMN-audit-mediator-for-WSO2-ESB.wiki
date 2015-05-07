@@ -15,19 +15,18 @@
 		<businessProcess  closeWithStatus="OK"/>
                 <serialize target="auditLog" media-type="xml"/>
 	</audit>
-
-         <log level="custom">
+        <log level="custom">
             <property name="audit" expression="$ctx:auditLog"/>
-         </log>
+        </log>
 	
 <!--  Fault Sequence -->	
  	<audit>
 		<businessProcess  closeWithStatus="ERROR"/>
                 <serialize target="auditLog" media-type="xml"/>
 	</audit>
-         <log level="custom">
+        <log level="custom">
             <property name="audit" expression="$ctx:auditLog"/>
-         </log>
+        </log>
 
 ```
 ## Example 2, Detailed audit of a simple proxy with carbon log output
@@ -54,20 +53,18 @@
 		</businessProcess>
                 <serialize target="auditLog" media-type="xml"/>
 	</audit>
-
-         <log level="custom">
+        <log level="custom">
             <property name="audit" expression="$ctx:auditLog"/>
-         </log>
+        </log>
 
     <!--  Fault Sequence -->	
  	<audit>
 		<businessProcess  closeWithStatus="ERROR" cascadeClose="true" captureMsg="true"/>
                 <serialize target="auditLog" media-type="xml"/>
 	</audit>
-
-         <log level="custom">
+        <log level="custom">
             <property name="audit" expression="$ctx:auditLog"/>
-         </log>
+        </log>
 ```
 ## Example 3 .- orquestation:
 1.   validate the msg
