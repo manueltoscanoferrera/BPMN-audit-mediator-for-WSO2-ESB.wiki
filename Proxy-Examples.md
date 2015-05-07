@@ -192,7 +192,77 @@
          
 ```                       
 
+## Example 6. Audit with BAM integration
 
+1 -> Serialize audit to a variable.
+2 -> include that variable in a BAM Streams Configuration
+
+```
+<?xml version="1.0" encoding="UTF-8"?>
+<proxy xmlns="http://ws.apache.org/ns/synapse"
+       name="prueba"
+       transports="https,http"
+       statistics="disable"
+       trace="enable"
+       startOnLoad="true">
+   <target>
+      <inSequence>
+         <property name="AUDIT_MEDIATOR_DISABLED" value="true"/>
+         <audit>
+            <businessProcess id="52">
+               <name value="Consulta Demanda Por ID Abreviada"/>
+               <description value="Consulta Demanda Por ID Abreviada"/>
+            </businessProcess>
+            <receiveTask id="ProxyPruebas" new="true">
+               <webService>
+                  <msgRequest capture="true"/>
+               </webService>
+            </receiveTask>
+            <sendTask id="callWSConsultaDemandaPorID" new="true">
+               <name value="Consulta Demanda Por ID"/>
+               <webService>
+                  <msgRequest capture="true"/>
+               </webService>
+            </sendTask>
+         </audit>
+      </inSequence>
+      <outSequence>
+         <audit>
+            <businessProcess closeWithStatus="OK" cascadeClose="true" captureMsg="true">
+               <status value="OK"/>
+            </businessProcess>
+            <serialize target="audit" media-type="xml"/>
+         </audit>
+         <bam>
+            <serverProfile name="BAMDes">
+               <streamConfig name="auditStream" version="1.0.0"/>
+            </serverProfile>
+         </bam>
+         <send/>
+      </outSequence>
+      <faultSequence>
+         <makefault version="soap11">
+            <code xmlns:tns="http://www.w3.org/2003/05/soap-envelope" value="tns:Receiver"/>
+            <reason expression="get-property('ERROR_MESSAGE')"/>
+         </makefault>
+         <audit>
+            <businessProcess closeWithStatus="ERROR" cascadeClose="true" captureMsg="true"/>
+            <serialize store="dead_letter_channel" media-type="xml"/>
+         </audit>
+         <respond/>
+      </faultSequence>
+      <endpoint>
+         <address uri="http://usuario-laptop7:8280/services/echo"/>
+      </endpoint>
+   </target>
+   <publishWSDL uri="http://usuario-laptop7:8280/services/echo?wsdl"/>
+   <parameter name="ScenarioID">scenario1</parameter>
+   <enableSec/>
+   <policy key="conf:/repository/axis2/service-groups/prueba/services/prueba/policies/UTOverTransport"/>
+   <description/>
+</proxy>
+                                
+```
 
 
 ## XML Result example
