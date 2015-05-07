@@ -52,7 +52,7 @@
 	<audit>
 		<businessProcess closeWithStatus="OK" cascadeClose="true" captureMsg="true">
 		</businessProcess>
-                <serialize target="auditLog" media-type="xml"/>
+		<serialize target="auditLog" media-type="xml"/>
 	</audit>
         <log level="custom">
             <property name="audit" expression="$ctx:auditLog"/>
@@ -61,7 +61,7 @@
     <!--  Fault Sequence -->	
  	<audit>
 		<businessProcess  closeWithStatus="ERROR" cascadeClose="true" captureMsg="true"/>
-                <serialize target="auditLog" media-type="xml"/>
+		<serialize target="auditLog" media-type="xml"/>
 	</audit>
         <log level="custom">
             <property name="audit" expression="$ctx:auditLog"/>
