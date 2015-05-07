@@ -12,7 +12,7 @@ It is therefore necessary to develop an XSD to define the XML and JSON  that wil
 
 References: 
 * [BPMN 2.0 Specification](http://www.omg.org/spec/BPMN/2.0/)
-* [The BPMN 2.0 schematic XSD](hhttp://www.omg.org/spec/BPMN/20100501/Semantic.xsd)
+* [The BPMN 2.0 schematic XSD](http://www.omg.org/spec/BPMN/20100501/Semantic.xsd)
 
 
 ## Business Process Audit XSD
