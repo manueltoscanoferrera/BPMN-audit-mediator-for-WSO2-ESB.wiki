@@ -131,7 +131,7 @@
 	
 ```
 
-## Example 5: Detailed audi t(JSON) of a simple proxy Audit (JSON) + Dead Letter Channel (XML) implemented with stores
+## Example 5: Detailed audit (JSON) of a simple proxy + Dead Letter Channel (XML) implemented with stores
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <proxy xmlns="http://ws.apache.org/ns/synapse"
