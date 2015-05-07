@@ -57,8 +57,6 @@ References:
 		</xs:sequence>
 	</xs:complexType>
 
-
-
 	<!-- abstract group for activities -->
 	<xs:element name="activity" abstract="true" />
 
@@ -89,6 +87,7 @@ References:
 
 	<!-- audit for bpmn receiveTask -->
 	<xs:element name="receiveTaskAudit" type="int:receiveTaskAuditType" substitutionGroup="int:activity" />
+
 	<xs:complexType name="receiveTaskAuditType">
 		<xs:complexContent>
 			<xs:extension base="int:ActivityTypeAudit">
@@ -101,7 +100,7 @@ References:
 
 	<!-- audit for bpmn sendTask -->
 	<xs:element name="sendTaskAudit"  substitutionGroup="int:activity" >
-	<xs:complexType>
+	  <xs:complexType>
 		<xs:complexContent>
 			<xs:extension base="int:ActivityTypeAudit">
 				<xs:sequence>
@@ -109,13 +108,15 @@ References:
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
-	</xs:complexType>
+	  </xs:complexType>
 	</xs:element>
 
 <!-- Abstract element to define audit for different kind of implementations of sendtask -->
 	<xs:element name="implementationServiceAudit" abstract="true"></xs:element>
+
 <!--  audit for sendtask with web service implementation -->
 	<xs:element name="webServiceAudit" type="int:WebServiceAuditType" substitutionGroup="int:implementationServiceAudit" />
+
 	<xs:complexType name="WebServiceAuditType">
 		<xs:sequence>
 			<xs:element name="endPoint" type="xs:string" nillable="true"/>
@@ -132,9 +133,11 @@ References:
 			<xs:element name="hostServer" type="xs:string"  minOccurs="0" />
 		</xs:sequence>
 	</xs:complexType>
+
 <!--  audit for sendtask with JMSQueue implementation -->
 	<xs:element name="jmsServiceAudit" type="int:JMSServiceAuditType"
 		substitutionGroup="int:implementationServiceAudit" />
+
 	<xs:complexType name="JMSServiceAuditType">
 		<xs:sequence>
 			<xs:element name="endPoint" type="xs:string" nillable="true"/>
@@ -158,6 +161,7 @@ References:
 	<!--  audit for sendtask with JMSTopic implementation -->
 	<xs:element name="jmsTopicServiceAudit" type="int:JMSTopicServiceAuditType"
 		substitutionGroup="int:implementationServiceAudit" />
+
 	<xs:complexType name="JMSTopicServiceAuditType">
 		<xs:sequence>
 			<xs:element name="endPoint" type="xs:string" nillable="true"/>
@@ -170,8 +174,10 @@ References:
 			<xs:element name="hostServer" type="xs:string" minOccurs="0" />
 		</xs:sequence>
 	</xs:complexType>
+
 <!--  audit for bpmn subProcess -->
 	<xs:element name="subProcessAudit" type="int:subProcessAuditType" substitutionGroup="int:activity" />
+
 	<xs:complexType name="subProcessAuditType">
 		<xs:complexContent>
 			<xs:extension base="int:ActivityTypeAudit">
@@ -187,9 +193,7 @@ References:
 				</xs:sequence>
 			</xs:extension>
 		</xs:complexContent>
-	</xs:complexType>
-	
-
+	</xs:complexType>	
 
 <!-- Complex Type for input and output params -->
 	<xs:complexType name="ParamsType">
@@ -197,6 +201,7 @@ References:
 			<xs:element name="param" type="int:ParamType" maxOccurs="unbounded" minOccurs="0" />
 		</xs:sequence>
 	</xs:complexType>
+
 	<xs:complexType name="ParamType">
 		<xs:simpleContent>
 			<xs:extension base="xs:string">
