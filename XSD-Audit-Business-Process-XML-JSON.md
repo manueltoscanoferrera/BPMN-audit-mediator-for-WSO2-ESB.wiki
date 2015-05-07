@@ -1,7 +1,13 @@
 
 # Introduction
 
-BPMN allows us to model a business process using activities, events, etc. We will not reinvent the wheel, we will use it for inspiration, only need to define something that allows us to collect audit information associated with the types of activities of BPMN. For a task BMPN define a TaskAudit, for a sendTask define a sendTaskAudit, for a subProcess define a subProcessAudit, etc ...
+BPMN allows us to model a business process using activities, events, etc.
+We will not reinvent the wheel, we will use it for inspiration, only need to define something that allows us to collect audit information associated with the types of activities of BPMN. For a task BMPN define a TaskAudit, for a sendTask define a sendTaskAudit, for a subProcess define a subProcessAudit, etc.
+
+References: 
+[BPMN 2.0 Specification](http://www.omg.org/spec/BPMN/2.0/)
+[The BPMN 2.0 schematic XSD](hhttp://www.omg.org/spec/BPMN/20100501/Semantic.xsd)
+
 ```
 
 <xs:schema xmlns:xs="http://www.w3.org/2001/XMLSchema" targetNamespace="urn:org:codigolibre:businessprocessaudit:type:v1.0.0"
