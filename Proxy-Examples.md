@@ -192,10 +192,11 @@
          
 ```                       
 
-## Example 6. Audit with BAM integration
+## Example 6. Detailed audit (XML) of a simple proxy with BAM integration + Dead Letter Channel (XML) with Store
 
 1 -> Serialize audit to a variable.
 2 -> include that variable in a BAM Streams Configuration
+3 -> BAM agent
 
 ```
 <?xml version="1.0" encoding="UTF-8"?>
@@ -247,8 +248,13 @@
          </makefault>
          <audit>
             <businessProcess closeWithStatus="ERROR" cascadeClose="true" captureMsg="true"/>
-            <serialize store="dead_letter_channel" media-type="xml"/>
+            <serialize target="audit" store="dead_letter_channel" media-type="xml"/>
          </audit>
+         <bam>
+            <serverProfile name="BAMDes">
+               <streamConfig name="auditStream" version="1.0.0"/>
+            </serverProfile>
+         </bam>
          <respond/>
       </faultSequence>
       <endpoint>
