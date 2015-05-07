@@ -3,30 +3,31 @@
 ## Example 1. Simple audit with carbon log output
 ```
  <!--  In sequence -->
- 	<audit>
-		<businessProcess id="5423">
-			<name value="Consulta Demanda Por ID Abreviada"/>
-			<description value="Consulta Demanda Por ID Abreviada"/>
-		</businessProcess>
-	</audit>
+<audit>
+  <businessProcess id="5423">
+    <name value="Consulta Demanda Por ID Abreviada"/>
+  </businessProcess>
+</audit>
 
 <!--  Out sequence -->
- 	<audit>
-		<businessProcess  closeWithStatus="OK"/>
-                <serialize target="auditLog" media-type="xml"/>
-	</audit>
-        <log level="custom">
-            <property name="audit" expression="$ctx:auditLog"/>
-        </log>
+<audit>
+  <businessProcess  closeWithStatus="OK"/>
+  <serialize target="auditLog" media-type="xml"/>
+</audit>
+
+<log level="custom">
+  <property name="audit" expression="$ctx:auditLog"/>
+</log>
 	
 <!--  Fault Sequence -->	
- 	<audit>
-		<businessProcess  closeWithStatus="ERROR"/>
-                <serialize target="auditLog" media-type="xml"/>
-	</audit>
-        <log level="custom">
-            <property name="audit" expression="$ctx:auditLog"/>
-        </log>
+<audit>
+  <businessProcess  closeWithStatus="ERROR"/>
+  <serialize target="auditLog" media-type="xml"/>
+</audit>
+
+<log level="custom">
+  <property name="audit" expression="$ctx:auditLog"/>
+</log>
 
 ```
 ## Example 2, Detailed audit of a simple proxy with carbon log output
