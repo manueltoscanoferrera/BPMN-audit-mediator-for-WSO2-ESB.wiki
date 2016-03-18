@@ -1,6 +1,6 @@
 # Introduction
 
-Goal is provide a xml/json that collects business process execution, so allow us know if everything went right or wrong?, what activities have taken place?, how long have taken something?, what messages have been exchanged, etc. Giving the possibility to include information that allows us to perform a forensic analysis of the business process or even reactivate it if necessary.
+Goal is provide a **xml/json that collects business process execution**, so allow us know if everything went right or wrong?, what activities have taken place?, how long have taken something?, what messages have been exchanged, etc. Giving the possibility to include information that allows us to perform a forensic analysis of the business process or even reactivate it if necessary.
 
 How to generate this in our WSO2 ESB projects? We can write the XML by hand within the sequences, but it's complicated and less than optimal. the ideal would be have a "mediator" in charge of performing this function in the most optimal way possible. This is the Mediator Audit. The Audit Mediator introduces new xml tags inspired by BPMN (TaskAudit, reveiveTaskAudit, sendTaskAudit,subProcessAudit, serialize, etc), to be used within the proxies and Sequences, which facilitates the generation of xml audit.
 <div align="center">
