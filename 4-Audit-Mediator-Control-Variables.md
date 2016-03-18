@@ -1,4 +1,3 @@
-# 4 Audit Mediator Control Variables
 
 You can control the overall operation of the component Audit Mediator through two variables:
 
